@@ -38,11 +38,11 @@ HF-wind-inversion pivots the aggregated datasets into ANN-ready tables, encodes 
 
 ### Wind Resource Toolkit
 Workflow DOI: [10.5281/zenodo.17591545](https://doi.org/10.5281/zenodo.17591545) · Dataset DOI: [10.5281/zenodo.17594220](https://doi.org/10.5281/zenodo.17594220)  
-The wind-resource line operates on the ANN inference corpus to compute per-node resource summaries, Weibull/empirical distributions, power-curve statistics, and QA diagnostics. The Zenodo DOIs cited above keep the cataloged GeoParquet snapshots—pivot joins as well as the final `power_estimates_nodes.parquet` bundle—tightly coupled to their manifest sidecars so every estimate can be traced back to the ANN build and to the upstream evidence chain documented across the previous workflows.
+The wind-resource line operates on the ANN inference corpus to compute per-node resource summaries, Weibull/empirical distributions, power-curve statistics, and QA diagnostics. The current release packages the SAR range-aware ANN snapshot (Zenodo DOI 10.5281/zenodo.17464583) together with the `power_estimates_nodes.parquet` bundle (version tag `sar-range-final-20251018`). The Zenodo DOIs cited above keep the cataloged GeoParquet snapshots tightly coupled to their manifest sidecars so every estimate can be traced back to the ANN build and to the upstream evidence chain documented across the previous workflows.
 
 ### MeteoGalicia Wind Interpolation
-Workflow DOI: [10.5281/zenodo.17598353](https://doi.org/10.5281/zenodo.17598353) · Dataset DOI: [10.5281/zenodo.17490872](https://doi.org/10.5281/zenodo.17490872)  
-This branch synchronizes MeteoGalicia model outputs, performs kriging/nearest-neighbor interpolation on dense grids, and exposes the hourly GeoParquet shards together with metadata JSON files and diagnostic plots in its own STAC catalog tree. It intentionally remains a standalone branch that does not yet feed the HF-Radar wind-resource chain; nevertheless, the published DOIs ensure the interpolation deliverables adhere to the same GeoParquet/STAC conventions so they can be integrated when downstream consumers are ready.
+Workflow DOI: [10.5281/zenodo.17598353](https://doi.org/10.5281/zenodo.17598353) · Dataset DOI: [10.5281/zenodo.17490872](https://doi.org/10.5281/zenodo.17490872) (data supplements [10.5281/zenodo.17670561](https://doi.org/10.5281/zenodo.17670561) and [10.5281/zenodo.17678282](https://doi.org/10.5281/zenodo.17678282))  
+This branch synchronizes MeteoGalicia model outputs, performs kriging/nearest-neighbor interpolation on dense grids, and exposes the hourly GeoParquet shards together with metadata JSON files and diagnostic plots in its own STAC catalog tree. The v0.2.0 case-study bundle spans 2018–2023 and ships companion PdE buoy and `node_id` subset catalogs so validation reports can be rebuilt directly from the published assets, while remaining a standalone branch until the interpolation deliverables are formally wired into the HF-Radar wind-resource chain.
 
 Cross-document validation of these seven workflows is summarised in the [Cross-Document Validation Checklist](docs/cross_document_validation_checklist.md), which lists the exact sections across README, overview, GeoParquet specs, and STAC specs that describe each processing line.
 
@@ -51,6 +51,8 @@ The [GeoParquet specification](geoparquet_specs.md) details how geometry columns
 
 ## STAC Specification
 The [STAC specification](stac_specs.md) describes how radial metrics are published as STAC Items and Collections. Each Item references paired GeoParquet assets for positive and negative Bragg peaks, enabling time-partitioned queries and organized discovery across stations.
+
+A consolidated public catalog is browsable via STAC Browser at `https://radiantearth.github.io/stac-browser/#/external/hf-eolus-stac.gofuvi.org/catalog.json?language=en`. The accompanying user guide (`https://hf-eolus-stac.gofuvi.org/hf_eolus_user_guide.html`) explains navigation patterns, link semantics, and download tips so consumers can explore every published HF-EOLUS collection without cloning repositories. A map-centric viewer is also available at `https://hf-eolus-viewer.gofuvi.org/` for quick visual inspection of the catalogued assets.
 ## Acknowledgements
 
 This work has been funded by the HF-EOLUS project (TED2021-129551B-I00), financed by MICIU/AEI /10.13039/501100011033 and by the European Union NextGenerationEU/PRTR - BDNS 598843 - Component 17 - Investment I3. Members of the Marine Research Centre (CIM) of the University of Vigo have participated in the development of this repository.
